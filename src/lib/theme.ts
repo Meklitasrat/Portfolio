@@ -3,16 +3,19 @@ export type Theme = "dark" | "light";
 export const THEME_STORAGE_KEY = "theme";
 
 /**
- * Runs before the page is shown (see layout.tsx) so the saved theme is applied
- * immediately, with no flash of the wrong colors. Dark is the default.
+ * Runs in <head> while the HTML is still loading (see layout.tsx), before anything is painted.
+ * 1. Applies the saved theme (dark by default), so there's no flash of the wrong colors.
+ * 2. Adds `motion-ok` unless the visitor asked their OS for reduced motion. CSS uses it to
+ *    hide elements that GSAP will reveal; without JS or with reduced motion, nothing is hidden.
  * Kept as a plain string because it runs before React or any bundle loads.
  */
-export const themeInitScript = `(function () {
+export const headInitScript = `(function () {
   var c = document.documentElement.classList;
   var t = "dark";
   try { if (localStorage.getItem("${THEME_STORAGE_KEY}") === "light") t = "light"; } catch (e) {}
   c.remove("dark", "light");
   c.add(t);
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) c.add("motion-ok");
 })();`;
 
 export function applyTheme(theme: Theme) {
