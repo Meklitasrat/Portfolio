@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* `dark:` utilities follow the class our theme script puts on <html> (src/lib/theme.ts), not the OS setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Colors are named by ROLE, not by shade, so each theme only swaps values.
+  Dark = inside the volcano at night. Light = Danakil daylight: ash and sand.
+*/
+:root,
+.dark {
+  --page: #0a0605; /* obsidian */
+  --surface: #1a1311; /* basalt */
+  --line: #2a1f1b; /* crust */
+  --fg: #f3ece6; /* bone */
+  --muted: #a89c94; /* ash */
+  --accent: #ff4d00; /* magma */
+  --glow: #ffb400; /* molten */
+  --sulfur: #d4e600; /* Dallol */
+  --on-accent: #0a0605; /* text on accent buttons */
+  color-scheme: dark;
 }
 
+.light {
+  --page: #f7f1ea; /* sun-bleached ash */
+  --surface: #fffaf5;
+  --line: #e4d6ca;
+  --fg: #1c120e;
+  --muted: #6e5d53;
+  --accent: #c23400; /* darker magma: readable on light backgrounds */
+  --glow: #a35a00;
+  --sulfur: #5f6e00;
+  --on-accent: #fff8f2;
+  color-scheme: light;
+}
+
+/*
+  Tailwind v4 turns every --color-* into utilities:
+  bg-page, text-fg, border-line, text-accent, bg-accent/20, ...
+*/
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-glow: var(--glow);
+  --color-sulfur: var(--sulfur);
+  --color-on-accent: var(--on-accent);
+
+  --font-display: var(--font-unbounded);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--page);
+  color: var(--fg);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    transition: none;
+  }
 }
