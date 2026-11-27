@@ -1,9 +1,10 @@
 import { profile } from "@/content/profile";
 import { sections } from "@/content/sections";
+import { NavLinks } from "./NavLinks";
 import { ThemeToggle } from "./ThemeToggle";
 
-// Fixed top bar. Phase 2 turns this into the "depth gauge"
-// that highlights the section you're in.
+// Fixed top bar. The magma line along the bottom is the depth gauge:
+// it fills as you scroll down (animated in ScrollAnimations).
 export function Nav() {
   return (
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-page/70 backdrop-blur-md">
@@ -13,21 +14,15 @@ export function Nav() {
           <span className="text-accent">.</span>
         </a>
         <div className="flex items-center gap-6">
-          <ul className="hidden gap-6 md:flex">
-            {sections.slice(1).map((s) => (
-              <li key={s.id}>
-                <a
-                  href={`#${s.id}`}
-                  className="font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-glow"
-                >
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <NavLinks items={sections.slice(1)} />
           <ThemeToggle />
         </div>
       </div>
+      <span
+        aria-hidden
+        data-scroll-progress
+        className="absolute inset-x-0 -bottom-px h-0.5 bg-linear-to-r from-accent via-accent to-glow shadow-[0_0_10px_var(--accent)]"
+      />
     </nav>
   );
 }

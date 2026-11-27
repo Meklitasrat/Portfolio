@@ -10,7 +10,8 @@ export function Projects() {
         {projects.map((project) => (
           <article
             key={project.name}
-            className="flex flex-col rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent"
+            data-reveal
+            className="flex flex-col rounded-2xl border border-line bg-surface p-6 transition-[border-color,translate,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_12px_40px_-12px_var(--accent)]"
           >
             <h3 className="font-display text-2xl font-bold text-fg">{project.name}</h3>
             <p className="mt-1 font-mono text-xs uppercase tracking-widest text-glow">

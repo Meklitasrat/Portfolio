@@ -5,7 +5,7 @@ import { Section } from "@/components/ui/Section";
 export function Contact() {
   return (
     <Section id="contact">
-      <div className="rounded-3xl border border-line bg-surface p-8 text-center sm:p-16">
+      <div data-reveal className="rounded-3xl border border-line bg-surface p-8 text-center sm:p-16">
         <p className="mx-auto max-w-xl text-lg text-muted">
           Open to full stack and AI engineering roles, collaborations and community events.
         </p>

@@ -6,7 +6,7 @@ export function About() {
   return (
     <Section id="about">
       <div className="grid gap-12 md:grid-cols-[1fr_2fr]">
-        <div className="relative aspect-4/5 overflow-hidden rounded-2xl border border-line">
+        <div data-reveal className="relative aspect-4/5 overflow-hidden rounded-2xl border border-line">
           {/* Dark mode: slightly dimmer and punchier so the white studio wall doesn't glare */}
           <Image
             src="/images/meklit.webp"
@@ -29,9 +29,11 @@ export function About() {
 
         <div className="space-y-6 text-lg leading-relaxed text-muted">
           {profile.bio.map((paragraph) => (
-            <p key={paragraph.slice(0, 20)}>{paragraph}</p>
+            <p key={paragraph.slice(0, 20)} data-reveal>
+              {paragraph}
+            </p>
           ))}
-          <div className="border-l-2 border-accent pl-4 text-base">
+          <div data-reveal className="border-l-2 border-accent pl-4 text-base">
             <p className="text-fg">{profile.education.degree}</p>
             <p>
               {profile.education.school} · {profile.education.period}
