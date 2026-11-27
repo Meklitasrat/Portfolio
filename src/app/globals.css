@@ -54,7 +54,8 @@
   --font-mono: var(--font-geist-mono);
 }
 
-html {
+/* Native smooth anchor scrolling only when Lenis isn't running (it adds .lenis to <html>) */
+html:not(.lenis) {
   scroll-behavior: smooth;
 }
 
@@ -69,6 +70,69 @@ body {
 ::selection {
   background: var(--accent);
   color: var(--on-accent);
+}
+
+/* ---------- Motion ---------- */
+
+/*
+  Starting states for GSAP (src/components/motion/ScrollAnimations.tsx).
+  Only applied with .motion-ok (set in <head> unless reduced motion is on),
+  so without JS or with reduced motion, everything stays visible.
+*/
+.motion-ok [data-reveal],
+.motion-ok [data-split] {
+  visibility: hidden;
+}
+.motion-ok [data-timeline-fill] {
+  transform: scaleY(0);
+}
+[data-scroll-progress] {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Timeline dots: dim until the scroll reaches them, then they ignite */
+[data-timeline-dot] {
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+.motion-ok [data-timeline-dot]:not(.is-lit) {
+  border-color: var(--line);
+}
+[data-timeline-dot].is-lit {
+  box-shadow: 0 0 16px var(--accent);
+}
+
+/* Hero intro: pure CSS so it plays on first paint. Stagger with [--delay:120ms]. */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes scroll-hint {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(200%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: hero-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0ms) both;
+  }
+  .scroll-hint {
+    animation: scroll-hint 1.8s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

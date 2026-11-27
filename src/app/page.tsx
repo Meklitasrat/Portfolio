@@ -6,6 +6,7 @@ import { Experience } from "@/components/sections/Experience";
 import { Skills } from "@/components/sections/Skills";
 import { Community } from "@/components/sections/Community";
 import { Contact } from "@/components/sections/Contact";
+import { ScrollAnimations } from "@/components/motion/ScrollAnimations";
 
 // The descent: top of the crater down to the deepest layer.
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
         <Community />
         <Contact />
       </main>
+      <ScrollAnimations />
     </>
   );
 }
