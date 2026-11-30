@@ -6,29 +6,45 @@ export type Link = {
   href: string;
 };
 
+// Paths are under /public, e.g. "/images/logos/perago.webp".
+// No src: the circle shows `initials` instead (for places without a usable logo).
+export type Logo = {
+  src?: string;
+  initials?: string;
+  alt: string;
+};
+
+export type Stat = { value: string; label: string };
+
 export type Profile = {
   name: string;
   shortName: string;
   title: string;
   tagline: string;
   location: string;
+  lead: string;
+  // Wrap a phrase in **double asterisks** to highlight it.
   bio: string[];
-  education: {
-    degree: string;
-    school: string;
-    period: string;
-  };
+  facts: Stat[];
   links: Link[];
   email: string;
+};
+
+export type EducationItem = {
+  school: string;
+  program: string;
+  period: string;
+  location: string;
+  highlights: string[];
+  logo?: Logo;
+  links?: Link[];
 };
 
 export type Project = {
   name: string;
   role: string;
   summary: string;
-  highlights: string[];
   stack: string[];
-  period?: string;
   links?: Link[];
 };
 
@@ -38,6 +54,8 @@ export type Experience = {
   period: string;
   location: string;
   highlights: string[];
+  logo?: Logo;
+  links?: Link[];
 };
 
 export type SkillGroup = {
@@ -49,8 +67,22 @@ export type CommunityItem = {
   name: string;
   role: string;
   period: string;
+  summary?: string;
   highlights: string[];
   stats?: { value: string; label: string }[];
+  links?: Link[];
+  logos?: Logo[];
+};
+
+export type Interview = {
+  title: string;
+  publisher: string;
+  date: string;
+  summary: string;
+  highlights: string[];
+  thumbnail: string;
+  href: string;
+  logo?: Logo;
 };
 
 // One entry per section: the themed heading shown on the site,

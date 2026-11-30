@@ -5,6 +5,8 @@ import { Projects } from "@/components/sections/Projects";
 import { Experience } from "@/components/sections/Experience";
 import { Skills } from "@/components/sections/Skills";
 import { Community } from "@/components/sections/Community";
+import { Interview } from "@/components/sections/Interview";
+import { Education } from "@/components/sections/Education";
 import { Contact } from "@/components/sections/Contact";
 import { ScrollAnimations } from "@/components/motion/ScrollAnimations";
 import { FireTrail } from "@/components/motion/FireTrail";
@@ -21,6 +23,8 @@ export default function Home() {
         <Experience />
         <Skills />
         <Community />
+        <Interview />
+        <Education />
         <Contact />
       </main>
       <ScrollAnimations />

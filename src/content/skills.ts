@@ -7,19 +7,23 @@ export const skills: SkillGroup[] = [
   },
   {
     group: "Backend",
-    skills: ["Node.js", "Express", "NestJS", "Hono.js", "Drizzle ORM", "Zod", "REST APIs"],
+    skills: ["Node.js", "Express", "NestJS", "Hono.js", "TypeORM", "Drizzle ORM", "Zod", "REST APIs", "gRPC"],
   },
   {
     group: "Frontend",
-    skills: ["React", "Next.js", "Tailwind CSS", "Mantine UI", "Vite"],
+    skills: ["React", "Next.js", "Vue.js", "Tailwind CSS", "Mantine UI", "Vite"],
   },
   {
     group: "AI",
-    skills: ["RAG", "Prompt Engineering", "AI Agents"],
+    skills: ["AI Agents", "MCP", "Prompt Engineering", "RAG"],
   },
   {
     group: "Databases",
-    skills: ["PostgreSQL", "MySQL", "MongoDB", "Supabase"],
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Supabase"],
+  },
+  {
+    group: "DevOps",
+    skills: ["Docker", "Docker Compose", "GitHub Actions", "AWS ECR", "Kong", "Keycloak"],
   },
   {
     group: "Tools",
