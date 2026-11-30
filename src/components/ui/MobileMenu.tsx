@@ -36,7 +36,7 @@ export function MobileMenu({ items }: { items: Section[] }) {
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? "Close menu" : "Open menu"}
-        className="relative grid size-9 place-items-center rounded-full border border-line text-fg md:hidden"
+        className="relative grid size-9 place-items-center rounded-full border border-line text-fg lg:hidden"
       >
         {/* Two bars that turn into an X */}
         <span
@@ -55,7 +55,7 @@ export function MobileMenu({ items }: { items: Section[] }) {
             aria-modal="true"
             aria-label="Site menu"
             // z-45: above the page and fire trail (z-40), below the nav (z-50) so the X stays visible
-            className="fixed inset-0 z-45 flex flex-col justify-center bg-page/95 px-8 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 z-45 flex flex-col justify-center bg-page/95 px-8 backdrop-blur-xl lg:hidden"
           >
             {/* glow at the bottom, like the crater */}
             <div

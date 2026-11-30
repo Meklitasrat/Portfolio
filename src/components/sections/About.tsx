@@ -34,20 +34,42 @@ export function About() {
           </div>
         </div>
 
-        <div className="space-y-6 text-lg leading-relaxed text-muted">
-          {profile.bio.map((paragraph) => (
-            <p key={paragraph.slice(0, 20)} data-reveal>
-              {paragraph}
-            </p>
-          ))}
-          <div data-reveal className="border-l-2 border-accent pl-4 text-base">
-            <p className="text-fg">{profile.education.degree}</p>
-            <p>
-              {profile.education.school} · {profile.education.period}
-            </p>
+        <div>
+          <p data-reveal className="border-l-2 border-accent pl-5 font-display text-2xl leading-snug font-bold text-fg sm:text-3xl">
+            {profile.lead}
+          </p>
+
+          <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted">
+            {profile.bio.map((paragraph) => (
+              <p key={paragraph.slice(0, 20)} data-reveal>
+                <Highlighted text={paragraph} />
+              </p>
+            ))}
           </div>
+
+          <dl data-reveal className="mt-10 grid grid-cols-3 gap-6 border-t border-line pt-8">
+            {profile.facts.map((fact) => (
+              <div key={fact.label} className="flex flex-col-reverse">
+                <dt className="mt-1 text-sm text-muted">{fact.label}</dt>
+                <dd className="font-display text-3xl font-bold text-sulfur sm:text-4xl">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </Section>
+  );
+}
+
+// "**LinkUp Addis**" → LinkUp Addis in the bright text color.
+function Highlighted({ text }: { text: string }) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+    i % 2 === 1 ? (
+      <strong key={i} className="font-medium text-fg">
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
   );
 }

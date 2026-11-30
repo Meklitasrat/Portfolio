@@ -1,6 +1,9 @@
+import type { Logo } from "@/content/types";
+import { LogoMark } from "./LogoMark";
+
 // A vertical line with a dot per entry.
-// Desktop: dates in a left column, line in the middle, content on the right.
-// Mobile: line on the left, date above each entry.
+// Desktop: dates and logos in a left column, line in the middle, content on the right.
+// Mobile: line on the left, date and logos above each entry.
 // On scroll (ScrollAnimations): the line fills with magma and each dot ignites.
 
 export function Timeline({ children }: { children: React.ReactNode }) {
@@ -9,22 +12,31 @@ export function Timeline({ children }: { children: React.ReactNode }) {
 
 export function TimelineItem({
   period,
+  logos,
   current = false,
   children,
 }: {
   period: string;
+  logos?: Logo[];
   current?: boolean;
   children: React.ReactNode;
 }) {
+  const marks = logos && logos.length > 0 && (
+    <div className="flex shrink-0 -space-x-2">
+      {logos.map((logo) => (
+        <LogoMark key={logo.src} logo={logo} />
+      ))}
+    </div>
+  );
+
   return (
-    <li data-timeline-item className="group md:grid md:grid-cols-[11rem_1fr] md:gap-8">
-      <p
-        data-reveal
-        data-scramble
-        className="hidden pt-1 text-right font-mono text-xs uppercase tracking-widest text-accent md:block"
-      >
-        {period}
-      </p>
+    <li data-timeline-item className="group md:grid md:grid-cols-[15rem_1fr] md:gap-8">
+      <div data-reveal className="hidden items-start justify-end gap-3 md:flex">
+        <p data-scramble className="pt-1 text-right font-mono text-xs uppercase tracking-widest text-accent">
+          {period}
+        </p>
+        {marks}
+      </div>
 
       <div className="relative pb-14 pl-10 group-last:pb-0">
         {/* The line runs from this dot down to the next one; none after the last entry */}
@@ -43,9 +55,10 @@ export function TimelineItem({
           }`}
         />
         <div data-reveal>
-          <p className="mb-2 font-mono text-xs uppercase tracking-widest text-accent md:hidden">
-            {period}
-          </p>
+          <div className="mb-3 flex items-center gap-3 md:hidden">
+            {marks}
+            <p className="font-mono text-xs uppercase tracking-widest text-accent">{period}</p>
+          </div>
           {children}
         </div>
       </div>

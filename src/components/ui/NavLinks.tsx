@@ -26,7 +26,7 @@ export function NavLinks({ items }: { items: Section[] }) {
   }, [items]);
 
   return (
-    <ul className="hidden gap-6 md:flex">
+    <ul className="hidden gap-5 lg:flex">
       {items.map((s) => {
         const isActive = active === s.id;
         return (
