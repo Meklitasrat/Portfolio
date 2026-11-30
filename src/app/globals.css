@@ -104,6 +104,48 @@ body {
   box-shadow: 0 0 16px var(--accent);
 }
 
+/* Molten ring around the portrait: a conic gradient whose start angle spins.
+   @property makes the angle animatable (plain custom properties can't be tweened). */
+@property --ring-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.lava-ring {
+  background: conic-gradient(
+    from var(--ring-angle),
+    transparent 0%,
+    var(--accent) 10%,
+    var(--glow) 18%,
+    transparent 30%,
+    transparent 50%,
+    var(--accent) 60%,
+    var(--glow) 68%,
+    transparent 80%
+  );
+}
+@keyframes ring-spin {
+  to {
+    --ring-angle: 360deg;
+  }
+}
+
+/* Hero HUD: seismograph trace sliding left, heat gauge breathing */
+@keyframes seismo {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes heat-gauge {
+  0%,
+  100% {
+    transform: scaleX(0.72);
+  }
+  50% {
+    transform: scaleX(0.94);
+  }
+}
+
 /* Hero intro: pure CSS so it plays on first paint. Stagger with [--delay:120ms]. */
 @keyframes hero-in {
   from {
@@ -117,6 +159,16 @@ body {
     filter: none;
   }
 }
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 @keyframes scroll-hint {
   from {
     transform: translateY(-100%);
@@ -127,6 +179,18 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .lava-ring {
+    animation: ring-spin 6s linear infinite;
+  }
+  .seismo-track {
+    animation: seismo 5s linear infinite;
+  }
+  .heat-gauge {
+    animation: heat-gauge 3.2s ease-in-out infinite;
+  }
+  .menu-item-in {
+    animation: menu-item-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
   .hero-in {
     animation: hero-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0ms) both;
   }

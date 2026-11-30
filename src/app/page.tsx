@@ -7,6 +7,7 @@ import { Skills } from "@/components/sections/Skills";
 import { Community } from "@/components/sections/Community";
 import { Contact } from "@/components/sections/Contact";
 import { ScrollAnimations } from "@/components/motion/ScrollAnimations";
+import { FireTrail } from "@/components/motion/FireTrail";
 
 // The descent: top of the crater down to the deepest layer.
 export default function Home() {
@@ -23,6 +24,7 @@ export default function Home() {
         <Contact />
       </main>
       <ScrollAnimations />
+      <FireTrail />
     </>
   );
 }
