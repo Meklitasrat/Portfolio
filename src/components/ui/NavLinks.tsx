@@ -38,7 +38,8 @@ export function NavLinks({ items }: { items: Section[] }) {
                 isActive ? "text-glow" : "text-muted"
               }`}
             >
-              {s.label}
+              {/* data-scramble-hover: decodes when the link is hovered (ScrollAnimations) */}
+              <span data-scramble-hover>{s.label}</span>
               <span
                 aria-hidden
                 className={`absolute -bottom-2 left-1/2 size-1 -translate-x-1/2 rounded-full bg-accent transition-opacity ${

@@ -20,6 +20,7 @@ export function TimelineItem({
     <li data-timeline-item className="group md:grid md:grid-cols-[11rem_1fr] md:gap-8">
       <p
         data-reveal
+        data-scramble
         className="hidden pt-1 text-right font-mono text-xs uppercase tracking-widest text-accent md:block"
       >
         {period}

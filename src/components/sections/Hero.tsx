@@ -1,26 +1,28 @@
 import { profile } from "@/content/profile";
+import { LavaBackground } from "@/components/three/LavaBackground";
+import { HeroHud } from "./HeroHud";
 
-// The Crater. Phase 3 puts the lava shader behind this (a <canvas>
-// absolutely positioned under the text). For now: a CSS glow stand-in.
+// The Crater: a live lava lake (WebGL, lazy-loaded) behind the hero text.
+// data-fire-trail: the cursor leaves embers here (FireTrail).
 // The intro uses CSS (.hero-in in globals.css), not GSAP: it starts on first paint
 // instead of waiting for JavaScript, which keeps the page feeling instant.
 export function Hero() {
   return (
     <section
       id="home"
+      data-fire-trail
       className="relative flex min-h-screen items-center justify-center overflow-hidden px-6"
     >
-      {/* Placeholder glow where the lava lake will be */}
-      <div
-        aria-hidden
-        className="absolute inset-x-0 bottom-0 h-2/3"
-        style={{
-          background:
-            "radial-gradient(ellipse at bottom, color-mix(in oklab, var(--accent) 33%, transparent) 0%, color-mix(in oklab, var(--glow) 8%, transparent) 35%, transparent 70%)",
-        }}
-      />
+      <LavaBackground />
+      <HeroHud />
 
       <div className="relative z-10 max-w-4xl text-center">
+        {/* Soft shadow of page color behind the text, so it stays readable over the lava */}
+        <div
+          aria-hidden
+          className="absolute -inset-x-16 -inset-y-12 -z-10"
+          style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--page) 75%, transparent), transparent)" }}
+        />
         <p className="hero-in font-mono text-xs uppercase tracking-[0.4em] text-accent">
           {profile.location}
         </p>

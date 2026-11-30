@@ -9,6 +9,8 @@ import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
     data-split           heading whose words rise out of a mask
     data-timeline-item   timeline entry: its line fills and its dot ignites as you scroll
     data-scroll-progress the depth bar under the nav
+    data-scramble        text decodes through code characters each time it appears
+    data-scramble-hover  text decodes when its parent (e.g. a nav link) is hovered
   With reduced motion none of this runs, and CSS keeps everything visible.
 */
 export function ScrollAnimations() {
@@ -24,9 +26,11 @@ export function ScrollAnimations() {
         gsap.fromTo(
           elements,
           { autoAlpha: 0, y: fromY },
-          { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.08, overwrite: true },
+          { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.08, overwrite: "auto" },
         );
-      const reset = (elements: Element[]) => gsap.set(elements, { autoAlpha: 0, overwrite: true });
+      // overwrite "auto" (not true): only stop tweens animating the SAME properties.
+      // `true` would also kill the decode effect running on the same element.
+      const reset = (elements: Element[]) => gsap.set(elements, { autoAlpha: 0, overwrite: "auto" });
 
       ScrollTrigger.batch("[data-reveal]", {
         start: "top 92%", // enters: its top passes 92% down the screen
@@ -90,7 +94,40 @@ export function ScrollAnimations() {
         }
       });
 
-      // 4. Depth gauge: how far down the volcano you are.
+      // 4. Decode effect: text scrambles through code characters, then resolves.
+      const CODE_CHARS = "01<>/{}[]#$%&*+=";
+      const decode = (el: HTMLElement, text: string) =>
+        gsap.to(el, {
+          duration: Math.min(1.2, 0.35 + text.length * 0.025),
+          scrambleText: { text, chars: CODE_CHARS, speed: 0.6, revealDelay: 0.1 },
+          overwrite: "auto",
+        });
+
+      gsap.utils.toArray<HTMLElement>("[data-scramble]").forEach((el) => {
+        const text = el.textContent ?? "";
+        // The hero HUD fades in 1s after load (CSS), so its first decode waits for it
+        let delay = el.closest("#home") ? 1 : 0;
+        ScrollTrigger.create({
+          trigger: el,
+          start: "top 95%",
+          end: "bottom 5%",
+          onEnter: () => {
+            decode(el, text).delay(delay);
+            delay = 0;
+          },
+          onEnterBack: () => decode(el, text),
+        });
+      });
+
+      const hoverCleanups = gsap.utils.toArray<HTMLElement>("[data-scramble-hover]").map((el) => {
+        const text = el.textContent ?? "";
+        const target = el.parentElement ?? el;
+        const onEnter = () => decode(el, text);
+        target.addEventListener("mouseenter", onEnter);
+        return () => target.removeEventListener("mouseenter", onEnter);
+      });
+
+      // 5. Depth gauge: how far down the volcano you are.
       gsap.fromTo(
         "[data-scroll-progress]",
         { scaleX: 0 },
@@ -100,6 +137,9 @@ export function ScrollAnimations() {
           scrollTrigger: { start: 0, end: "max", scrub: 0.3 },
         },
       );
+
+      // Runs when the media query stops matching or the component unmounts
+      return () => hoverCleanups.forEach((cleanup) => cleanup());
     });
 
     return () => mm.revert();

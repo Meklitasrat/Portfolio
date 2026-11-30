@@ -4,7 +4,7 @@ import { Section } from "@/components/ui/Section";
 // Send a Flare. Phase 3 adds a flare that launches when the button is clicked.
 export function Contact() {
   return (
-    <Section id="contact">
+    <Section id="contact" fireTrail>
       <div data-reveal className="rounded-3xl border border-line bg-surface p-8 text-center sm:p-16">
         <p className="mx-auto max-w-xl text-lg text-muted">
           Open to full stack and AI engineering roles, collaborations and community events.

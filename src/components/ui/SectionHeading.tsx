@@ -8,7 +8,7 @@ export function SectionHeading({ id }: { id: string }) {
 
   return (
     <header className="mb-12">
-      <p data-reveal className="font-mono text-xs uppercase tracking-[0.3em] text-accent">
+      <p data-reveal data-scramble className="font-mono text-xs uppercase tracking-[0.3em] text-accent">
         {depth} / {section.label}
       </p>
       <h2 data-split className="mt-3 font-display text-4xl font-bold text-fg sm:text-6xl">

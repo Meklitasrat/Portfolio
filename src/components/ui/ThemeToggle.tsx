@@ -1,22 +1,10 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-import { applyTheme, type Theme } from "@/lib/theme";
-
-// The theme lives in one place: the class on <html>. This hook watches that class,
-// so the button always matches what's on screen.
-function subscribe(onChange: () => void) {
-  const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-  return () => observer.disconnect();
-}
-const getTheme = (): Theme =>
-  document.documentElement.classList.contains("light") ? "light" : "dark";
-const getServerTheme = (): Theme | null => null; // unknown until the browser runs
+import { applyTheme } from "@/lib/theme";
+import { useTheme } from "@/lib/useTheme";
 
 export function ThemeToggle() {
-  const theme = useSyncExternalStore(subscribe, getTheme, getServerTheme);
-  const isDark = theme !== "light";
+  const isDark = useTheme() !== "light";
 
   return (
     <button
